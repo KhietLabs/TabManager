@@ -1,6 +1,16 @@
 ﻿import assert from "node:assert/strict";
 import test from "node:test";
-import { duplicateExtraIds, formatMarkdown, groupColor } from "../extension/model.mjs";
+import { domainGroups, duplicateExtraIds, formatMarkdown, groupColor } from "../extension/model.mjs";
+
+test("domainGroups clusters 2+ unpinned tabs sharing hostname", () => {
+  const groups = domainGroups([
+    { id: 10, url: "https://www.github.com/KhietLabs", title: "KL", pinned: false },
+    { id: 11, url: "https://github.com/KhietLabs/LinkCleaner", title: "LC", pinned: false },
+    { id: 12, url: "https://github.com/KhietLabs/TabManager", title: "TM", pinned: true },
+    { id: 13, url: "https://docs.cloudflare.com/workers", title: "CF", pinned: false },
+  ]);
+  assert.deepEqual(groups, [{ title: "github.com", color: "blue", tabIds: [10, 11] }]);
+});
 
 test("duplicateExtraIds preserves pinned tab and removes unpinned duplicates", () => {
   const tabs = [

@@ -2,6 +2,7 @@
 let localWriter;
 import {
   decodeBackup,
+  domainGroups,
   encodeBackup,
   duplicateExtraIds, eligibleTabs, formatMarkdown,
   filterTabs,
@@ -59,7 +60,14 @@ async function refreshSaved() {
   if (rebuild) paintSaved();
   else for (const update of views.values()) update();
 }
+function updateKpis() {
+  if ($("valOpen")) $("valOpen").textContent = String(all.length);
+  if ($("valPinned")) $("valPinned").textContent = String(all.filter((t) => t.pinned).length);
+  if ($("valDup")) $("valDup").textContent = String(duplicateExtraIds(all).length);
+  if ($("valSessions")) $("valSessions").textContent = String(saved.length);
+}
 function paintTabs() {
+  updateKpis();
   const frag = document.createDocumentFragment(),
     list = filterTabs(all, $("search").value, $("duplicates").checked);
   const visible = new Set(list.map((tab) => tab.id));
@@ -74,12 +82,22 @@ function paintTabs() {
     box.setAttribute("aria-label", t("select") + " " + (tab.title || tab.url));
     box.onchange = () =>
       box.checked ? selected.add(tab.id) : selected.delete(tab.id);
-    const focus = node("button", tab.title || tab.url);
+    const focus = node("button");
     focus.className = "focus";
     focus.dataset.tabId = tab.id;
-    focus.append(
-      node("small", (tab.pinned ? t("pinned") + " · " : "") + tab.url),
-    );
+    if (tab.pinned) {
+      const pin = node("span", t("pinned"));
+      pin.className = "pin-pill";
+      focus.append(pin);
+    }
+    try {
+      const h = new URL(tab.url).hostname.replace(/^www\./, "");
+      const hp = node("span", h);
+      hp.className = "host-pill";
+      focus.append(hp);
+    } catch {}
+    focus.append(tab.title || tab.url);
+    focus.append(node("small", tab.url));
     focus.onclick = act(async () => {
       await chrome.tabs.update(tab.id, { active: true });
       await chrome.windows.update(tab.windowId, { focused: true });
@@ -109,6 +127,7 @@ async function refreshTabs() {
   paintTabs();
 }
 function paintSaved() {
+  updateKpis();
   views.clear();
   const previous = new Map(
     [...$("saved").querySelectorAll("details")].map((el) => [
@@ -308,6 +327,7 @@ $("export").onclick = act(async () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 });
+if ($("importBtn")) $("importBtn").onclick = () => $("file").click();
 $("file").onchange = act(async () => {
   const file = $("file").files[0];
   $("file").value = "";
@@ -370,3 +390,23 @@ $("copyMdBtn").onclick = act(async () => {
   await navigator.clipboard.writeText(formatMarkdown(picked));
   message(t("copiedMd") + " · " + picked.length);
 });
+
+if ($("autoGroupBtn")) {
+  $("autoGroupBtn").onclick = act(async () => {
+    const scopeTabs = all.filter((t) => t.windowId === currentWindow);
+    const clusters = domainGroups(scopeTabs);
+    if (!clusters.length) {
+      message(t("noDomainGroups"));
+      return;
+    }
+    for (const c of clusters) {
+      const gid = await chrome.tabs.group({
+        tabIds: c.tabIds,
+        createProperties: { windowId: currentWindow },
+      });
+      await chrome.tabGroups.update(gid, { title: c.title, color: c.color });
+    }
+    await refreshTabs();
+    message(t("autoGrouped") + " · " + clusters.length);
+  });
+}

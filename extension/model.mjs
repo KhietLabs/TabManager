@@ -170,3 +170,27 @@ export function formatMarkdown(tabs) {
     })
     .join("\n");
 }
+
+const palette = ["blue", "green", "cyan", "purple", "orange", "pink", "yellow", "red"];
+export function domainGroups(tabs) {
+  const byHost = new Map();
+  for (const tab of eligibleTabs(tabs)) {
+    if (tab.pinned || tab.id === undefined) continue;
+    const host = new URL(tab.pendingUrl || tab.url).hostname
+      .toLowerCase()
+      .replace(/^www\./, "");
+    if (!byHost.has(host)) byHost.set(host, []);
+    byHost.get(host).push(tab.id);
+  }
+  const out = [];
+  for (const [host, tabIds] of byHost.entries()) {
+    if (tabIds.length >= 2) {
+      out.push({
+        title: host.slice(0, 80),
+        color: palette[out.length % palette.length],
+        tabIds,
+      });
+    }
+  }
+  return out;
+}

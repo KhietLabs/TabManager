@@ -7,7 +7,7 @@
                   "128":  "icons/128.png"
               },
     "name":  "KhietLabs TabManager",
-    "version":  "0.2.0",
+    "version":  "0.3.0",
     "description":  "Search open tabs, close extra duplicates, copy Markdown tab lists, and selectively restore saved sessions with pin states.",
     "permissions":  [
                         "tabs",

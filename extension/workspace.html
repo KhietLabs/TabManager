@@ -7,45 +7,74 @@
     <link rel="stylesheet" href="workspace.css" />
   </head>
   <body class="kl workspace">
-    <header>
-      <h1><small>KhietLabs</small>TabManager</h1>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span class="kicker">KHIETLABS · SESSION &amp; TAB WORKSPACE v0.3</span>
+        <h1>TabManager</h1>
+      </div>
       <select id="lang" aria-label="Language / Ngôn ngữ">
         <option value="en">English</option>
         <option value="vi">Tiếng Việt</option>
       </select>
     </header>
+
+    <div class="kpi-strip" aria-label="Workspace summary">
+      <div class="kpi-card"><strong id="valOpen">0</strong><span data-i="kpiOpen"></span></div>
+      <div class="kpi-card"><strong id="valPinned">0</strong><span data-i="kpiPinned"></span></div>
+      <div class="kpi-card"><strong id="valDup">0</strong><span data-i="kpiDup"></span></div>
+      <div class="kpi-card"><strong id="valSessions">0</strong><span data-i="kpiSessions"></span></div>
+    </div>
+
     <main>
-      <section>
-        <h2 data-i="openTabs"></h2>
-        <label for="search" data-i="search"></label
-        ><input id="search" type="search" /><label
-          ><input id="duplicates" type="checkbox" /><span data-i="dup"></span
-        ></label>
-        <div class="actions"><button type="button" id="dedupBtn" data-i="dedup"></button><button type="button" id="copyMdBtn" data-i="copyMd"></button></div><ul id="tabs"></ul>
-        <form id="group">
-          <label for="groupName" data-i="groupName"></label
-          ><input id="groupName" maxlength="80" required /><label
-            for="color"
-            data-i="color"
-          ></label
-          ><select id="color"></select
-          ><button data-i="group"></button>
+      <section class="panel-card">
+        <div class="section-head">
+          <h2 data-i="openTabs"></h2>
+          <label class="dup-filter">
+            <input id="duplicates" type="checkbox" />
+            <span data-i="dup"></span>
+          </label>
+        </div>
+
+        <label class="sr-label" for="search" data-i="search"></label>
+        <input id="search" type="search" placeholder="Search title or domain..." />
+
+        <div class="actions toolbar">
+          <button type="button" id="dedupBtn" data-i="dedup"></button>
+          <button type="button" id="autoGroupBtn" data-i="autoGroup"></button>
+          <button type="button" id="copyMdBtn" data-i="copyMd"></button>
+        </div>
+
+        <ul id="tabs"></ul>
+
+        <form id="group" class="group-bar">
+          <label for="groupName" data-i="groupName"></label>
+          <input id="groupName" maxlength="80" required placeholder="Research / Sprint..." />
+          <label for="color" data-i="color"></label>
+          <select id="color"></select>
+          <button class="btn-primary" data-i="group"></button>
         </form>
       </section>
-      <section>
-        <h2 data-i="sessions"></h2>
-        <form id="save">
-          <label for="name" data-i="sessionName"></label
-          ><input id="name" maxlength="100" required /><button
-            data-i="save"
-          ></button>
+
+      <section class="panel-card">
+        <div class="section-head">
+          <h2 data-i="sessions"></h2>
+        </div>
+
+        <form id="save" class="save-bar">
+          <label class="sr-label" for="name" data-i="sessionName"></label>
+          <input id="name" maxlength="100" required placeholder="Morning SOC Shift / Release Prep..." />
+          <button class="btn-primary" data-i="save"></button>
         </form>
+
         <ul id="saved"></ul>
-        <p data-i="backupHelp"></p>
-        <div class="actions">
-          <button id="export" data-i="export"></button
-          ><label for="file" data-i="import"></label
-          ><input id="file" type="file" accept=".json,application/json" />
+
+        <div class="backup-box">
+          <p data-i="backupHelp"></p>
+          <div class="actions">
+            <button type="button" id="export" data-i="export"></button>
+            <button type="button" id="importBtn" data-i="import"></button>
+            <input id="file" type="file" accept=".json,application/json" hidden />
+          </div>
         </div>
       </section>
     </main>
@@ -53,4 +82,3 @@
     <script src="workspace.mjs" type="module"></script>
   </body>
 </html>
-
