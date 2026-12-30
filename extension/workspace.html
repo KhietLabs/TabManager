@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -21,7 +21,7 @@
         ><input id="search" type="search" /><label
           ><input id="duplicates" type="checkbox" /><span data-i="dup"></span
         ></label>
-        <ul id="tabs"></ul>
+        <div class="actions"><button type="button" id="dedupBtn" data-i="dedup"></button><button type="button" id="copyMdBtn" data-i="copyMd"></button></div><ul id="tabs"></ul>
         <form id="group">
           <label for="groupName" data-i="groupName"></label
           ><input id="groupName" maxlength="80" required /><label
@@ -53,3 +53,4 @@
     <script src="workspace.mjs" type="module"></script>
   </body>
 </html>
+

@@ -1,4 +1,4 @@
-export const labels = {
+﻿export const labels = {
   openTabs: ["Open tabs", "Thẻ đang mở"],
   search: ["Find by title or URL", "Tìm theo tiêu đề hoặc URL"],
   dup: ["Show exact URL duplicates", "Chỉ hiện thẻ trùng URL"],
@@ -52,4 +52,14 @@ export const labels = {
   blue: ["Blue", "Xanh dương"],
   green: ["Green", "Xanh lá"],
   red: ["Red", "Đỏ"],
+  dedup: ["Close extra duplicates", "Đóng thẻ trùng dư"],
+  dedupDone: ["Closed duplicate tabs", "Đã đóng thẻ trùng"],
+  noDup: ["No removable duplicate tabs", "Không có thẻ trùng cần đóng"],
+  copyMd: ["Copy Markdown", "Chép Markdown"],
+  copiedMd: ["Copied Markdown list", "Đã sao chép danh sách Markdown"],
+  yellow: ["Yellow", "Vàng"],
+  pink: ["Pink", "Hồng"],
+  purple: ["Purple", "Tím"],
+  cyan: ["Cyan", "Xanh lơ"],
+  orange: ["Orange", "Cam"],
 };

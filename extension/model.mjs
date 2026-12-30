@@ -141,3 +141,32 @@ export function missingTabs(wanted, current) {
 export function groupColor(value) {
   return colors.has(value) ? value : "grey";
 }
+
+export function duplicateExtraIds(tabs) {
+  const groups = new Map();
+  for (const tab of eligibleTabs(tabs)) {
+    const u = tab.pendingUrl || tab.url;
+    if (!groups.has(u)) groups.set(u, []);
+    groups.get(u).push(tab);
+  }
+  const extras = [];
+  for (const list of groups.values()) {
+    if (list.length < 2) continue;
+    const sorted = [...list].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+    for (let i = 1; i < sorted.length; i++) {
+      if (!sorted[i].pinned && sorted[i].id !== undefined) extras.push(sorted[i].id);
+    }
+  }
+  return extras;
+}
+
+export function formatMarkdown(tabs) {
+  return tabs
+    .map((t) => {
+      const u = t.pendingUrl || t.url;
+      const rawTitle = (t.title || u || "").replace(/[\r\n]+/g, " ").trim();
+      const safeTitle = rawTitle.replace(/\[/g, "\\[").replace(/\]/g, "\\]");
+      return "- [" + safeTitle + "](" + u + ")";
+    })
+    .join("\n");
+}

@@ -1,9 +1,9 @@
-import { saveChoice, workerReady } from "./save-choice.mjs";
+﻿import { saveChoice, workerReady } from "./save-choice.mjs";
 let localWriter;
 import {
   decodeBackup,
   encodeBackup,
-  eligibleTabs,
+  duplicateExtraIds, eligibleTabs, formatMarkdown,
   filterTabs,
   groupColor,
   LIMIT,
@@ -238,7 +238,7 @@ function translate() {
     el.textContent = t(el.dataset.i);
   const previous = $("color").value;
   $("color").replaceChildren(
-    ...["grey", "blue", "green", "red"].map((c) => {
+    ...["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"].map((c) => {
       const o = node("option", t(c));
       o.value = c;
       return o;
@@ -350,3 +350,23 @@ async function init() {
   await refreshTabs();
 }
 init().catch(report);
+
+$("dedupBtn").onclick = act(async () => {
+  const scopeTabs = all.filter((t) => t.windowId === currentWindow);
+  const ids = duplicateExtraIds(scopeTabs);
+  if (!ids.length) {
+    message(t("noDup"));
+    return;
+  }
+  await chrome.tabs.remove(ids);
+  await refreshTabs();
+  message(t("dedupDone") + " · " + ids.length);
+});
+
+$("copyMdBtn").onclick = act(async () => {
+  const visible = filterTabs(all, $("search").value, $("duplicates").checked);
+  const picked = selected.size ? visible.filter((t) => selected.has(t.id)) : visible;
+  if (!picked.length) throw Error("empty");
+  await navigator.clipboard.writeText(formatMarkdown(picked));
+  message(t("copiedMd") + " · " + picked.length);
+});
