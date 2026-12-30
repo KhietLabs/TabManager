@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KhietLabs TabManager</title>
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body class="kl workspace">
+    <header>
+      <h1><small>KhietLabs</small>TabManager</h1>
+      <select id="lang" aria-label="Language / Ngôn ngữ">
+        <option value="en">English</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </header>
+    <main>
+      <section>
+        <h2 data-i="openTabs"></h2>
+        <label for="search" data-i="search"></label
+        ><input id="search" type="search" /><label
+          ><input id="duplicates" type="checkbox" /><span data-i="dup"></span
+        ></label>
+        <ul id="tabs"></ul>
+        <form id="group">
+          <label for="groupName" data-i="groupName"></label
+          ><input id="groupName" maxlength="80" required /><label
+            for="color"
+            data-i="color"
+          ></label
+          ><select id="color"></select
+          ><button data-i="group"></button>
+        </form>
+      </section>
+      <section>
+        <h2 data-i="sessions"></h2>
+        <form id="save">
+          <label for="name" data-i="sessionName"></label
+          ><input id="name" maxlength="100" required /><button
+            data-i="save"
+          ></button>
+        </form>
+        <ul id="saved"></ul>
+        <p data-i="backupHelp"></p>
+        <div class="actions">
+          <button id="export" data-i="export"></button
+          ><label for="file" data-i="import"></label
+          ><input id="file" type="file" accept=".json,application/json" />
+        </div>
+      </section>
+    </main>
+    <p role="status" aria-live="polite" id="status"></p>
+    <script src="workspace.mjs" type="module"></script>
+  </body>
+</html>
