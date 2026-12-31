@@ -9,7 +9,7 @@
   <body class="kl workspace">
     <header class="topbar">
       <div class="brand-wrap">
-        <span class="kicker">KHIETLABS · SESSION &amp; TAB WORKSPACE v0.3</span>
+        <span class="kicker">KHIETLABS · RAM SAVER &amp; SESSION WORKSPACE v0.4</span>
         <h1>TabManager</h1>
       </div>
       <select id="lang" aria-label="Language / Ngôn ngữ">
@@ -20,6 +20,7 @@
 
     <div class="kpi-strip" aria-label="Workspace summary">
       <div class="kpi-card"><strong id="valOpen">0</strong><span data-i="kpiOpen"></span></div>
+      <div class="kpi-card"><strong id="valSleeping">0</strong><span data-i="kpiSleeping"></span></div>
       <div class="kpi-card"><strong id="valPinned">0</strong><span data-i="kpiPinned"></span></div>
       <div class="kpi-card"><strong id="valDup">0</strong><span data-i="kpiDup"></span></div>
       <div class="kpi-card"><strong id="valSessions">0</strong><span data-i="kpiSessions"></span></div>
@@ -39,8 +40,9 @@
         <input id="search" type="search" placeholder="Search title or domain..." />
 
         <div class="actions toolbar">
-          <button type="button" id="dedupBtn" data-i="dedup"></button>
+          <button type="button" id="hibernateBtn" class="btn-primary" data-i="hibernate"></button>
           <button type="button" id="autoGroupBtn" data-i="autoGroup"></button>
+          <button type="button" id="dedupBtn" data-i="dedup"></button>
           <button type="button" id="copyMdBtn" data-i="copyMd"></button>
         </div>
 

@@ -1,6 +1,18 @@
 ﻿import assert from "node:assert/strict";
 import test from "node:test";
-import { domainGroups, duplicateExtraIds, formatMarkdown, groupColor } from "../extension/model.mjs";
+import { domainGroups, duplicateExtraIds, formatMarkdown, groupColor, hibernatableTabIds } from "../extension/model.mjs";
+
+test("hibernatableTabIds skips active, pinned, audible, and already-discarded tabs", () => {
+  const ids = hibernatableTabIds([
+    { id: 1, url: "https://example.org/active", active: true, pinned: false, audible: false, discarded: false },
+    { id: 2, url: "https://example.org/pinned", active: false, pinned: true, audible: false, discarded: false },
+    { id: 3, url: "https://example.org/music", active: false, pinned: false, audible: true, discarded: false },
+    { id: 4, url: "https://example.org/asleep", active: false, pinned: false, audible: false, discarded: true },
+    { id: 5, url: "https://example.org/idle1", active: false, pinned: false, audible: false, discarded: false },
+    { id: 6, url: "https://example.org/idle2", active: false, pinned: false, audible: false, discarded: false },
+  ]);
+  assert.deepEqual(ids, [5, 6]);
+});
 
 test("domainGroups clusters 2+ unpinned tabs sharing hostname", () => {
   const groups = domainGroups([

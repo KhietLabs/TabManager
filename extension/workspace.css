@@ -70,8 +70,8 @@ h1 {
 }
 .kpi-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.8rem;
   margin: 0.95rem 0;
 }
 .kpi-card {
@@ -166,10 +166,25 @@ input[type="checkbox"] {
 .toolbar {
   margin: 0.65rem 0 0.75rem;
 }
-.toolbar button {
+.toolbar button:not(.btn-primary) {
   background: var(--surface);
   font-size: 0.83rem;
   padding: 0.38rem 0.7rem;
+}
+.toolbar .btn-primary {
+  font-size: 0.83rem;
+  padding: 0.4rem 0.85rem;
+}
+.sleep-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  margin-right: 6px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(14, 116, 144, 0.14);
+  border: 1px solid rgba(14, 116, 144, 0.38);
+  color: light-dark(#0e7490, #67e8f9);
 }
 form,
 .actions {

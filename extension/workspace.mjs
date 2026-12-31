@@ -7,6 +7,7 @@ import {
   duplicateExtraIds, eligibleTabs, formatMarkdown,
   filterTabs,
   groupColor,
+  hibernatableTabIds,
   LIMIT,
   snapshot,
 } from "./model.mjs";
@@ -62,6 +63,10 @@ async function refreshSaved() {
 }
 function updateKpis() {
   if ($("valOpen")) $("valOpen").textContent = String(all.length);
+  if ($("valSleeping")) {
+    const sc = all.filter((t) => t.discarded).length;
+    $("valSleeping").textContent = sc ? `${sc} (~${sc * 55} MB)` : "0";
+  }
   if ($("valPinned")) $("valPinned").textContent = String(all.filter((t) => t.pinned).length);
   if ($("valDup")) $("valDup").textContent = String(duplicateExtraIds(all).length);
   if ($("valSessions")) $("valSessions").textContent = String(saved.length);
@@ -90,6 +95,11 @@ function paintTabs() {
       pin.className = "pin-pill";
       focus.append(pin);
     }
+    if (tab.discarded) {
+      const sl = node("span", t("sleepingBadge"));
+      sl.className = "sleep-pill";
+      focus.append(sl);
+    }
     try {
       const h = new URL(tab.url).hostname.replace(/^www\./, "");
       const hp = node("span", h);
@@ -116,7 +126,10 @@ async function refreshTabs() {
     windowId: tab.windowId,
     title: tab.title,
     url: tab.pendingUrl || tab.url,
-    pinned: tab.pinned,
+    pinned: Boolean(tab.pinned),
+    active: Boolean(tab.active),
+    audible: Boolean(tab.audible),
+    discarded: Boolean(tab.discarded),
   }));
   if (
     JSON.stringify(tabs) === JSON.stringify(all) &&
@@ -370,6 +383,26 @@ async function init() {
   await refreshTabs();
 }
 init().catch(report);
+
+if ($("hibernateBtn")) {
+  $("hibernateBtn").onclick = act(async () => {
+    const scopeTabs = all.filter((t) => t.windowId === currentWindow && t.url !== location.href);
+    const ids = hibernatableTabIds(scopeTabs);
+    if (!ids.length) {
+      message(t("noHibernate"));
+      return;
+    }
+    let count = 0;
+    for (const id of ids) {
+      try {
+        await chrome.tabs.discard(id);
+        count++;
+      } catch {}
+    }
+    await refreshTabs();
+    message(`${t("hibernatedDone")}: ${count} tabs (~${count * 55} MB RAM)`);
+  });
+}
 
 $("dedupBtn").onclick = act(async () => {
   const scopeTabs = all.filter((t) => t.windowId === currentWindow);

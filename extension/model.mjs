@@ -194,3 +194,16 @@ export function domainGroups(tabs) {
   }
   return out;
 }
+
+export function hibernatableTabIds(tabs) {
+  return eligibleTabs(tabs)
+    .filter(
+      (t) =>
+        t.id !== undefined &&
+        !t.active &&
+        !t.pinned &&
+        !t.audible &&
+        !t.discarded,
+    )
+    .map((t) => t.id);
+}
